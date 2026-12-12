@@ -1,0 +1,79 @@
+# Matriz ampliada del sistema
+A = [
+    [1, 1, 1, 0, 0, 0, 0],
+    [0, -1, 0, 1, -1, 0, 0],
+    [0, 0, -1, 0, 0, 1, 0],
+    [0, 0, 0, 0, 1, -1, 0],
+    [0, 10, -10, 0, -15, -5, 0],
+    [5, -10, 0, -20, 0, 0, 200]
+]
+
+# Metodo de Gauss
+def gauss(A):
+    n = len(A)
+
+    for i in range(n):
+        if A[i][i] == 0:
+            for k in range(i + 1, n):
+                if A[k][i] != 0:
+                    A[i], A[k] = A[k], A[i]
+                    break
+
+        for j in range(i + 1, n):
+            factor = A[j][i] / A[i][i]
+
+            for k in range(i, n + 1):
+                A[j][k] -= factor * A[i][k]
+
+    x = [0] * n
+
+    for i in range(n - 1, -1, -1):
+        suma = A[i][n]
+
+        for j in range(i + 1, n):
+            suma -= A[i][j] * x[j]
+
+        x[i] = suma / A[i][i]
+
+    return x
+
+
+# Metodo de Gauss-Jordan
+def gauss_jordan(A):
+    n = len(A)
+
+    for i in range(n):
+        if A[i][i] == 0:
+            for k in range(i + 1, n):
+                if A[k][i] != 0:
+                    A[i], A[k] = A[k], A[i]
+                    break
+
+        pivote = A[i][i]
+
+        for k in range(n + 1):
+            A[i][k] /= pivote
+
+        for j in range(n):
+            if j != i:
+                factor = A[j][i]
+
+                for k in range(n + 1):
+                    A[j][k] -= factor * A[i][k]
+
+    return [fila[n] for fila in A]
+
+
+# Resolucion por ambos metodos
+x_gauss = gauss([fila.copy() for fila in A])
+x_jordan = gauss_jordan([fila.copy() for fila in A])
+
+corrientes = ["i12", "i52", "i32", "i65", "i54", "i43"]
+
+print("Metodo de Gauss")
+for i in range(6):
+    print(corrientes[i], "=", round(x_gauss[i], 6), "A")
+
+print("\nMetodo de Gauss-Jordan")
+for i in range(6):
+    print(corrientes[i], "=", round(x_jordan[i], 6), "A")
